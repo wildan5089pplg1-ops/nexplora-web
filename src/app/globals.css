@@ -10,8 +10,8 @@
   --bg: #ffffff;
   --soft: #f5f6fb;
   --cream: #faf8f3;
-  --font-heading: var(--font-montserrat), 'Montserrat', sans-serif;
-  --font-body: var(--font-inter), 'Inter', sans-serif;
+  --font-heading: var(--font-manrope), 'Manrope', sans-serif;
+  --font-body: var(--font-dm-sans), 'DM Sans', sans-serif;
 }
 
 * {

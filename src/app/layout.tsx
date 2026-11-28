@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Nexplora — Experiential Learning Partner",
+  title: "NEXPLORA — Experiential Learning Partner",
   description:
-    "Nexplora mengubah perjalanan menjadi pengalaman belajar bermakna melalui eksplorasi dunia nyata, pertukaran budaya, dan kolaborasi pendidikan.",
+    "NEXPLORA menghadirkan pengalaman belajar bermakna melalui perjalanan edukatif, pertukaran budaya, dan kolaborasi pendidikan internasional.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${montserrat.variable} ${inter.variable}`}>
+    <html lang="id" className={`${manrope.variable} ${dmSans.variable}`}>
       <body>{children}</body>
     </html>
   );
