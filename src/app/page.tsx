@@ -9,8 +9,33 @@ const navItems = [
   { href: "#why", label: "Why" },
   { href: "#program", label: "Program" },
   { href: "#explore", label: "Explore" },
+  { href: "#prepare", label: "Prepare" },
   { href: "#value", label: "Value" },
   { href: "#contact", label: "Contact" },
+];
+
+const prepareItems = [
+  {
+    num: "01",
+    title: "Future Education Pathway",
+    desc: "Mengeksplorasi pilihan studi, universitas, persyaratan pendaftaran, dan peluang beasiswa.",
+    image: "/prepare-pathway.jpg",
+    alt: "Future Education Pathway",
+  },
+  {
+    num: "02",
+    title: "Global Readiness",
+    desc: "Mengembangkan wawasan lintas budaya, kemandirian, komunikasi, dan kemampuan beradaptasi.",
+    image: "/prepare-global.jpg",
+    alt: "Global Readiness",
+  },
+  {
+    num: "03",
+    title: "Study Abroad Preparation",
+    desc: "Pendampingan persiapan aplikasi universitas, dokumen, visa, hingga keberangkatan.",
+    image: "/prepare-study.jpg",
+    alt: "Study Abroad Preparation",
+  },
 ];
 
 const differences = [
@@ -140,6 +165,7 @@ const values = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activePrepare, setActivePrepare] = useState(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -420,6 +446,89 @@ export default function Home() {
           </div>
         </section>
 
+        <section
+          className={`${styles.section} ${styles.prepareSection}`}
+          id="prepare"
+        >
+          <div className={styles.container}>
+            <div className={`${styles.sectionHead} ${styles.reveal}`}>
+              <span className={styles.eyebrow}>Prepare</span>
+              <h2 className={styles.sectionTitle}>Grow for the future.</h2>
+              <p className={styles.lead}>
+                Mendampingi siswa dan orang tua merencanakan jalur pendidikan ke
+                luar negeri serta membangun kesiapan menghadapi lingkungan
+                global.
+              </p>
+            </div>
+            <div className={styles.prepareShowcase}>
+              <div className={`${styles.prepareStage} ${styles.reveal}`}>
+                {prepareItems.map((item, index) => (
+                  <div
+                    key={item.title}
+                    className={`${styles.prepareSlide} ${
+                      activePrepare === index ? styles.prepareSlideActive : ""
+                    }`}
+                    aria-hidden={activePrepare !== index}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 55vw"
+                      className={styles.cover}
+                    />
+                    <span className={styles.prepareSlideTag}>
+                      {item.num} / {item.title}
+                    </span>
+                  </div>
+                ))}
+                <div className={styles.prepareStageBar}>
+                  {prepareItems.map((item, index) => (
+                    <button
+                      key={item.num}
+                      type="button"
+                      className={`${styles.prepareDot} ${
+                        activePrepare === index ? styles.prepareDotActive : ""
+                      }`}
+                      onClick={() => setActivePrepare(index)}
+                      aria-label={`Lihat ${item.title}`}
+                      aria-pressed={activePrepare === index}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className={`${styles.prepareList} ${styles.reveal}`}>
+                {prepareItems.map((item, index) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    className={`${styles.prepareItem} ${
+                      activePrepare === index ? styles.prepareItemActive : ""
+                    }`}
+                    onClick={() => setActivePrepare(index)}
+                    onMouseEnter={() => setActivePrepare(index)}
+                    onFocus={() => setActivePrepare(index)}
+                    aria-pressed={activePrepare === index}
+                  >
+                    <span className={styles.prepareNum}>{item.num}</span>
+                    <span className={styles.prepareItemBody}>
+                      <span className={styles.prepareItemTitle}>
+                        {item.title}
+                      </span>
+                      <span className={styles.prepareItemDesc}>
+                        {item.desc}
+                      </span>
+                    </span>
+                    <span className={styles.prepareArrow} aria-hidden="true">
+                      ↗
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.section} id="program">
           <div className={styles.container}>
             <span className={styles.eyebrow}>Our Programs</span>
@@ -456,43 +565,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.connect}>
-          <div className={styles.connectBg}>
-            <Image
-              src="/program-connect.jpg"
-              alt="Kolaborasi dan koneksi lintas budaya"
-              fill
-              sizes="100vw"
-              className={styles.cover}
-            />
-          </div>
-          <div className={`${styles.container} ${styles.connectInner}`}>
-            <div>
-              <span className={styles.connectKicker}>
-                Let&apos;s create the next learning journey
-              </span>
-              <h2>
-                Build Connections.
-                <br />
-                Create Meaningful Experiences.
-              </h2>
-              <p>
-                NEXPLORA membantu membuka peluang kolaborasi pendidikan antara
-                sekolah dan institusi di Indonesia dengan mitra pendidikan di
-                luar negeri.
-              </p>
-            </div>
-            <a
-              className={`${styles.btn} ${styles.btnPrimary}`}
-              href="https://wa.me/6281113057890?text=Halo%20NEXPLORA%2C%20saya%20ingin%20konsultasi%20program%20edukasi."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              DISCUSS YOUR PROGRAM ↗
-            </a>
-          </div>
-        </section>
-
         <section className={styles.section} id="value">
           <div className={styles.container}>
             <span className={styles.eyebrow}>The Value</span>
@@ -518,13 +590,44 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section className={`${styles.section} ${styles.connect}`} id="contact">
+          <div className={styles.container}>
+            <div className={`${styles.sectionHead} ${styles.reveal}`}>
+              <div className={styles.eyebrow}>
+                Let&apos;s create the next learning journey
+              </div>
+              <h2>Start a meaningful journey with NEXPLORA.</h2>
+              <p>
+                Ceritakan kebutuhan sekolah atau keluarga Anda. Tim kami siap
+                membantu merancang pengalaman belajar yang tepat.
+              </p>
+            </div>
+            <div className={styles.contactLine}>
+              <a
+                className={`${styles.btn} ${styles.btnPrimary}`}
+                href="https://wa.me/6281113057890"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp +62 811 1305 7890 ↗
+              </a>
+              <a
+                className={`${styles.btn} ${styles.btnOutline}`}
+                href="mailto:info@nexplora.co.id"
+              >
+                Email NEXPLORA
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className={styles.footer} id="contact">
+      <footer className={styles.footer}>
         <div className={styles.container}>
           <div className={styles.footerGrid}>
-            <div className={styles.footerBrand}>
-              <a className={styles.brand} href="#home" aria-label="NEXPLORA Home">
+            <div>
+              <div className={styles.footerBrand}>
                 <Image
                   src="/nexplora-footer-logo-transparent.png"
                   alt="NEXPLORA - Experiential Learning Partner"
@@ -532,51 +635,39 @@ export default function Home() {
                   height={100}
                   className={styles.footerLogo}
                 />
-              </a>
-              <p>
-                Experiential Learning Partner. Menghubungkan pembelajaran,
-                pengalaman nyata, dan kolaborasi lintas budaya untuk masa depan
-                yang lebih luas.
+              </div>
+              <p className={styles.footerAbout}>
+                Experiential Learning Partner. Purposeful learning, real-world
+                exposure, and meaningful connections.
               </p>
-              <a
-                className={`${styles.btn} ${styles.btnPrimary}`}
-                href="https://wa.me/6281113057890"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hubungi Kami ↗
-              </a>
             </div>
-            <div className={styles.footerCol}>
+            <div>
               <h4>Explore</h4>
-              <a href="#about">About NEXPLORA</a>
-              <a href="#program">Our Programs</a>
-              <a href="#explore">Explore · Prepare · Connect</a>
-              <a href="#value">The Value</a>
+              <div className={styles.footerLinks}>
+                <a href="#about">About</a>
+                <a href="#explore">Explore</a>
+                <a href="#explore">Prepare</a>
+                <a href="#contact">Connect</a>
+                <a href="#program">Program</a>
+                <a href="#value">Value</a>
+              </div>
             </div>
-            <div className={styles.footerCol}>
-              <h4>Contact</h4>
-              <a href="tel:+6281113057890">+62 811 1305 7890</a>
-              <a href="mailto:info@nexplora.co.id">info@nexplora.co.id</a>
-              <a
-                href="https://www.nexplora.co.id"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                www.nexplora.co.id
-              </a>
-              <p>
-                Bintaro Trade Center Blok C2 No. 21
-                <br />
-                Jl. Jend. Sudirman, Tangerang Selatan, Banten 15224
-              </p>
+            <div>
+              <h4>Get in touch</h4>
+              <div className={styles.footerLinks}>
+                <a href="tel:+6281113057890">+62 811 1305 7890</a>
+                <a href="mailto:info@nexplora.co.id">info@nexplora.co.id</a>
+                <a href="https://www.nexplora.co.id">www.nexplora.co.id</a>
+                <p className={styles.footerAddress}>
+                  Bintaro Trade Center Blok C2 No. 21
+                  <br />
+                  Jl. Jend. Sudirman, Tangerang Selatan, Banten 15224
+                </p>
+              </div>
             </div>
           </div>
-          <div className={styles.footerBottom}>
-            <span>
-              © {new Date().getFullYear()} NEXPLORA • Experiential Learning
-              Partner
-            </span>
+          <div className={styles.copyright}>
+            <span>© NEXPLORA • Experiential Learning Partner</span>
             <span>Learning first. Destination follows.</span>
           </div>
         </div>
