@@ -6,6 +6,7 @@ import AboutInteractive from "@/components/AboutInteractive";
 import HeroLiquid from "@/components/HeroLiquid";
 import PrepareExplodedView from "@/components/PrepareExplodedView";
 import ProgramsInfiniteZoom from "@/components/ProgramsInfiniteZoom";
+import IntroSplash from "@/components/IntroSplash";
 import styles from "./page.module.css";
 
 const navItems = [
@@ -279,8 +280,9 @@ export default function Home() {
 
   return (
     <div className={styles.page}>
+      <IntroSplash />
       <header className={styles.topbar}>
-        <div className={`${styles.container} ${styles.nav}`}>
+        <div className={styles.nav}>
           <a className={styles.brand} href="#home" aria-label="NEXPLORA Home">
             <Image
               src="/nexplora-logo-transparent.png"
@@ -447,7 +449,15 @@ export default function Home() {
                       alt={card.alt}
                       fill
                       sizes="(max-width: 900px) 100vw, 320px"
-                      className={styles.cover}
+                      className={`${styles.cover} ${styles.zoomImgLayerBase}`}
+                    />
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 900px) 100vw, 320px"
+                      className={`${styles.cover} ${styles.zoomImgLayerEcho}`}
+                      aria-hidden="true"
                     />
                   </div>
                   <h3>{card.title}</h3>
@@ -471,7 +481,15 @@ export default function Home() {
                       alt={card.alt}
                       fill
                       sizes="(max-width: 900px) 100vw, 320px"
-                      className={styles.cover}
+                      className={`${styles.cover} ${styles.zoomImgLayerBase}`}
+                    />
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 900px) 100vw, 320px"
+                      className={`${styles.cover} ${styles.zoomImgLayerEcho}`}
+                      aria-hidden="true"
                     />
                   </div>
                   <h3>{card.title}</h3>
@@ -518,28 +536,31 @@ export default function Home() {
               </p>
             </div>
 
-            <div className={`${styles.networkTableWrap} ${styles.reveal}`}>
-              <table className={styles.networkTable}>
-                <thead>
-                  <tr>
-                    <th>Destinasi</th>
-                    <th>Fokus Pengalaman Belajar</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <div className={`${styles.networkMarquee} ${styles.reveal}`} aria-label="Daftar negara jaringan global">
+              <div className={styles.networkTrack}>
+                <div className={styles.networkGroup}>
                   {networkCountries.map((item) => (
-                    <tr key={item.code}>
-                      <td>
-                        <div className={styles.networkCountryCell}>
-                          <CountryFlag code={item.code} />
-                          <span>{item.country}</span>
-                        </div>
-                      </td>
-                      <td>{item.focus}</td>
-                    </tr>
+                    <article className={styles.networkCard} key={item.code}>
+                      <div className={styles.networkCardTop}>
+                        <CountryFlag code={item.code} />
+                        <span className={styles.networkCountryName}>{item.country}</span>
+                      </div>
+                      <p className={styles.networkCardFocus}>{item.focus}</p>
+                    </article>
                   ))}
-                </tbody>
-              </table>
+                </div>
+                <div className={styles.networkGroup} aria-hidden="true">
+                  {networkCountries.map((item) => (
+                    <article className={styles.networkCard} key={`${item.code}-dup`}>
+                      <div className={styles.networkCardTop}>
+                        <CountryFlag code={item.code} />
+                        <span className={styles.networkCountryName}>{item.country}</span>
+                      </div>
+                      <p className={styles.networkCardFocus}>{item.focus}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -606,7 +627,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  WhatsApp +62 811 1305 7890 ↗
+                  WhatsApp +62 811 1305 7890 â†—
                 </a>
                 <a
                   className={`${styles.btn} ${styles.btnDarkOutline}`}
@@ -670,7 +691,7 @@ export default function Home() {
           <div className={styles.footerCyanLine} aria-hidden="true" />
 
           <div className={styles.copyright}>
-            <span>© NEXPLORA • Experiential Learning Partner</span>
+            <span>Â© NEXPLORA â€¢ Experiential Learning Partner</span>
             <span>Learning first. Destination follows.</span>
           </div>
         </div>
@@ -683,8 +704,10 @@ export default function Home() {
         rel="noopener noreferrer"
         aria-label="Chat WhatsApp"
       >
-        ✆
+        âœ†
       </a>
     </div>
   );
 }
+
+

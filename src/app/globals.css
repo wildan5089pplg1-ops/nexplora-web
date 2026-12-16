@@ -26,6 +26,43 @@ html {
   overflow-x: clip;
 }
 
+/* 3D blue scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #5fa8e8 #d7e8f8;
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #dcecf9 0%, #c9def3 100%);
+  border-radius: 999px;
+  box-shadow: inset 1px 1px 3px rgba(7, 27, 53, 0.18), inset -1px -1px 2px rgba(255, 255, 255, 0.9);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid #c9def3;
+  background: linear-gradient(180deg, #7fc0f5 0%, #2f7fd6 48%, #1a5ea8 100%);
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.65), 0 2px 4px rgba(7, 27, 53, 0.28);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #96cefa 0%, #3b8ee6 48%, #236bb8 100%);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #2f7fd6 0%, #1a5ea8 100%);
+  box-shadow: inset 1px 2px 4px rgba(7, 27, 53, 0.35);
+}
+
+*::-webkit-scrollbar-corner {
+  background: #d7e8f8;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--ink);
