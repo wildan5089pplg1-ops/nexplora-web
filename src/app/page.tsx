@@ -2,82 +2,30 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import AboutInteractive from "@/components/AboutInteractive";
+import HeroLiquid from "@/components/HeroLiquid";
+import PrepareExplodedView from "@/components/PrepareExplodedView";
+import ProgramsInfiniteZoom from "@/components/ProgramsInfiniteZoom";
 import styles from "./page.module.css";
 
 const navItems = [
   { href: "#about", label: "About" },
-  { href: "#why", label: "Why" },
   { href: "#program", label: "Program" },
   { href: "#explore", label: "Explore" },
   { href: "#prepare", label: "Prepare" },
+  { href: "#connect", label: "Connect" },
+  { href: "#network", label: "Network" },
   { href: "#value", label: "Value" },
-  { href: "#contact", label: "Contact" },
 ];
 
-const prepareItems = [
-  {
-    num: "01",
-    title: "Future Education Pathway",
-    desc: "Mengeksplorasi pilihan studi, universitas, persyaratan pendaftaran, dan peluang beasiswa.",
-    image: "/prepare-pathway.jpg",
-    alt: "Future Education Pathway",
-  },
-  {
-    num: "02",
-    title: "Global Readiness",
-    desc: "Mengembangkan wawasan lintas budaya, kemandirian, komunikasi, dan kemampuan beradaptasi.",
-    image: "/prepare-global.jpg",
-    alt: "Global Readiness",
-  },
-  {
-    num: "03",
-    title: "Study Abroad Preparation",
-    desc: "Pendampingan persiapan aplikasi universitas, dokumen, visa, hingga keberangkatan.",
-    image: "/prepare-study.jpg",
-    alt: "Study Abroad Preparation",
-  },
-];
-
-const differences = [
-  {
-    num: "01 / PURPOSE",
-    title: "Learning with Purpose",
-    desc: "Program dirancang berdasarkan tema dan tujuan pembelajaran, bukan sekadar daftar destinasi.",
-  },
-  {
-    num: "02 / EXPOSURE",
-    title: "Direct Exposure",
-    desc: "Siswa melihat lingkungan pendidikan, budaya, dan dunia profesional secara langsung.",
-  },
-  {
-    num: "03 / PARTICIPATION",
-    title: "Active Participation",
-    desc: "Peserta terlibat dalam diskusi, pertukaran budaya, observasi, dan proyek kolaboratif.",
-  },
-  {
-    num: "04 / FLEXIBILITY",
-    title: "Designed Around the School",
-    desc: "Tema, durasi, destinasi, dan aktivitas disesuaikan dengan kebutuhan peserta didik.",
-  },
-];
-
-type Program = {
-  num: string;
-  title: string;
-  sub: string;
-  desc: string;
-  image?: string;
-  alt?: string;
-};
-
-const programs: Program[] = [
+const exploreRows = [
   {
     num: "01",
     title: "Learning Immersion",
     sub: "Pengalaman Belajar dan Interaksi Langsung",
     desc: "Memberikan kesempatan kepada siswa untuk merasakan pengalaman belajar di sekolah, universitas, dan lingkungan masyarakat setempat melalui kegiatan akademik, pertukaran budaya, serta pembelajaran kolaboratif.",
     image: "/explore-immersion.jpg",
-    alt: "Siswa belajar dan berinteraksi langsung",
+    alt: "Learning Immersion — pengalaman belajar langsung",
   },
   {
     num: "02",
@@ -85,7 +33,7 @@ const programs: Program[] = [
     sub: "Perjalanan Belajar Berbasis Tema",
     desc: "Mengajak siswa mengeksplorasi tema budaya, teknologi, bisnis, industri, dan keberlanjutan melalui kunjungan serta aktivitas dengan tujuan belajar yang jelas.",
     image: "/explore-journey.jpg",
-    alt: "Perjalanan belajar berbasis tema",
+    alt: "Thematic Learning Journey — perjalanan belajar berbasis tema",
   },
   {
     num: "03",
@@ -93,49 +41,99 @@ const programs: Program[] = [
     sub: "Pendampingan Kegiatan Akademik Internasional",
     desc: "Mendukung kebutuhan perjalanan dan koordinasi logistik bagi sekolah atau kelompok siswa yang mengikuti kompetisi internasional maupun kegiatan akademik di luar negeri.",
     image: "/explore-support.jpg",
-    alt: "Pendampingan kegiatan akademik internasional",
-  },
-  {
-    num: "04",
-    title: "Future Education Pathway",
-    sub: "Perencanaan Pendidikan Masa Depan",
-    desc: "Membantu siswa mengeksplorasi pilihan studi lanjutan, mengenali universitas dan program yang sesuai, serta memahami persyaratan pendaftaran dan peluang beasiswa.",
-  },
-  {
-    num: "05",
-    title: "Global Readiness & Study Abroad Preparation",
-    sub: "Persiapan Menghadapi Dunia Global",
-    desc: "Mempersiapkan siswa melalui pengembangan wawasan lintas budaya, kemandirian, komunikasi, aplikasi universitas, dokumen, visa, hingga persiapan keberangkatan.",
+    alt: "Academic Event Support — pendampingan kegiatan akademik",
   },
 ];
 
-const journeys = [
+const connectCards = [
   {
-    num: "01 / EXPLORE",
-    title: "Experience Beyond the Classroom",
-    desc: "Memberikan pengalaman belajar melalui perjalanan edukatif di Indonesia maupun luar negeri.",
-    image: "/program-explore.jpg",
-    alt: "Siswa mengeksplorasi pembelajaran",
-  },
-  {
-    num: "02 / PREPARE",
-    title: "Grow for the Future",
-    desc: "Mendampingi siswa dan orang tua merencanakan jalur pendidikan serta kesiapan menghadapi dunia global.",
+    title: "School & Educator Consultation",
+    desc: "Pendampingan perancangan program edukatif bersama pimpinan sekolah, guru, dan keluarga sesuai target belajar.",
     image: "/program-prepare.jpg",
-    alt: "Persiapan pendidikan",
+    alt: "Konsultasi program sekolah dan pendidik",
   },
   {
-    num: "03 / CONNECT",
-    title: "Build Connections Across Cultures",
-    desc: "Membuka peluang kemitraan dan kolaborasi antara institusi pendidikan lintas negara.",
-    image: "/program-connect.jpg",
-    alt: "Kolaborasi lintas budaya",
+    title: "Cultural & Heritage Exchange",
+    desc: "Interaksi langsung dengan komunitas lokal, tradisi budaya, dan lingkungan sosial lintas negara.",
+    image: "/about-1.jpg",
+    alt: "Pertukaran budaya dan heritage NEXPLORA",
+  },
+  {
+    title: "Global Campus & City Immersion",
+    desc: "Eksposur ke lingkungan pendidikan internasional, kampus unggulan, serta pusat inovasi perkotaan.",
+    image: "/about-2.jpg",
+    alt: "Kunjungan global campus dan city immersion",
+  },
+  {
+    title: "Institutional Partnerships",
+    desc: "Membuka peluang kemitraan dan kolaborasi berkelanjutan antara institusi pendidikan lintas negara.",
+    image: "/program-card-4.jpg",
+    alt: "Kemitraan institusi lintas budaya",
+  },
+  {
+    title: "Collaborative Student Projects",
+    desc: "Mendorong siswa berdiskusi, melakukan observasi lapangan, dan menyusun proyek kolaboratif bersama.",
+    image: "/explore-support.jpg",
+    alt: "Proyek kolaboratif siswa",
+  },
+];
+
+type NetworkItem = {
+  code: string;
+  country: string;
+  focus: string;
+};
+
+const networkCountries: NetworkItem[] = [
+  {
+    code: "ID",
+    country: "Indonesia",
+    focus: "Program belajar berbasis budaya, industri kreatif, dan keberlanjutan lokal",
+  },
+  {
+    code: "MY",
+    country: "Malaysia",
+    focus: "Kunjungan universitas, heritage exchange, dan eksplorasi STEM & urban design",
+  },
+  {
+    code: "SG",
+    country: "Singapore",
+    focus: "Eksposur kampus global, teknologi, inovasi kota, dan keberlanjutan",
+  },
+  {
+    code: "TH",
+    country: "Thailand",
+    focus: "Pembelajaran lintas budaya, kewirausahaan kreatif, dan pendidikan komunitas",
+  },
+  {
+    code: "JP",
+    country: "Japan",
+    focus: "Riset teknologi, disiplin budaya, dan wawasan pendidikan lanjutan",
+  },
+  {
+    code: "KR",
+    country: "South Korea",
+    focus: "Industri kreatif, inovasi digital, dan eksplorasi lingkungan kampus",
+  },
+  {
+    code: "HK",
+    country: "Hong Kong",
+    focus: "Eksposur bisnis internasional, arsitektur modern, dan studi perkotaan",
+  },
+  {
+    code: "TW",
+    country: "Taiwan",
+    focus: "Pendidikan tinggi berbasis sains, teknik, dan kolaborasi akademik",
+  },
+  {
+    code: "AU",
+    country: "Australia",
+    focus: "Jalur studi luar negeri, kesiapan global, dan pengalaman kampus internasional",
   },
 ];
 
 const values = [
   {
-    icon: "✦",
     title: "Untuk Siswa",
     items: [
       "Memahami materi pelajaran melalui pengalaman nyata.",
@@ -144,7 +142,6 @@ const values = [
     ],
   },
   {
-    icon: "◎",
     title: "Untuk Sekolah",
     items: [
       "Pengayaan pembelajaran yang mendukung tujuan pendidikan.",
@@ -153,7 +150,6 @@ const values = [
     ],
   },
   {
-    icon: "◇",
     title: "Untuk Orang Tua",
     items: [
       "Memberi anak kesempatan mengenal dunia di luar lingkungan sehari-hari.",
@@ -163,11 +159,96 @@ const values = [
   },
 ];
 
+function CountryFlag({ code }: { code: string }) {
+  switch (code) {
+    case "ID":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="12" fill="#CE1126" />
+          <rect y="12" width="36" height="12" fill="#FFFFFF" />
+        </svg>
+      );
+    case "MY":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#FFFFFF" />
+          <rect width="36" height="3.4" y="0" fill="#CC0001" />
+          <rect width="36" height="3.4" y="6.8" fill="#CC0001" />
+          <rect width="36" height="3.4" y="13.6" fill="#CC0001" />
+          <rect width="36" height="3.4" y="20.4" fill="#CC0001" />
+          <rect width="18" height="13.6" fill="#010066" />
+          <circle cx="8" cy="6.8" r="4" fill="#FFCC00" />
+          <circle cx="9.3" cy="6.8" r="3.2" fill="#010066" />
+        </svg>
+      );
+    case "SG":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="12" fill="#EF3340" />
+          <rect y="12" width="36" height="12" fill="#FFFFFF" />
+          <circle cx="8.5" cy="6" r="4" fill="#FFFFFF" />
+          <circle cx="10" cy="6" r="3.4" fill="#EF3340" />
+        </svg>
+      );
+    case "TH":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#A51931" />
+          <rect y="4" width="36" height="16" fill="#F4F5F8" />
+          <rect y="8" width="36" height="8" fill="#2D2A4A" />
+        </svg>
+      );
+    case "JP":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#FFFFFF" />
+          <circle cx="18" cy="12" r="6" fill="#BC002D" />
+        </svg>
+      );
+    case "KR":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#FFFFFF" />
+          <circle cx="18" cy="12" r="5.5" fill="#CD2E3A" />
+          <path d="M12.5,12 a5.5,5.5 0 0,0 11,0 z" fill="#0047A0" />
+        </svg>
+      );
+    case "HK":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#DE2910" />
+          <circle cx="18" cy="12" r="4.5" fill="#FFFFFF" />
+        </svg>
+      );
+    case "TW":
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#FE0000" />
+          <rect width="18" height="12" fill="#000095" />
+          <circle cx="9" cy="6" r="3.5" fill="#FFFFFF" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 36 24" className={styles.flagSvg} aria-hidden="true">
+          <rect width="36" height="24" fill="#00008B" />
+          <rect width="18" height="12" fill="#012169" />
+          <path d="M0,0 L18,12 M18,0 L0,12" stroke="#FFFFFF" strokeWidth="2" />
+          <path d="M9,0 V12 M0,6 H18" stroke="#FFFFFF" strokeWidth="3.5" />
+          <path d="M9,0 V12 M0,6 H18" stroke="#C8102E" strokeWidth="2" />
+          <circle cx="27" cy="7" r="1.4" fill="#FFFFFF" />
+          <circle cx="29" cy="14" r="1.4" fill="#FFFFFF" />
+          <circle cx="23" cy="16" r="1.4" fill="#FFFFFF" />
+        </svg>
+      );
+  }
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activePrepare, setActivePrepare] = useState(0);
 
   useEffect(() => {
+    const targets = document.querySelectorAll(`.${styles.reveal}`);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -177,13 +258,10 @@ export default function Home() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
 
-    document.querySelectorAll(`.${styles.reveal}`).forEach((target) => {
-      observer.observe(target);
-    });
-
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
@@ -195,7 +273,7 @@ export default function Home() {
         <div className={`${styles.container} ${styles.nav}`}>
           <a className={styles.brand} href="#home" aria-label="NEXPLORA Home">
             <Image
-              src="/nexplora-logo-white-transparent.png"
+              src="/nexplora-logo-transparent.png"
               alt="NEXPLORA - Experiential Learning Partner"
               width={170}
               height={58}
@@ -224,7 +302,7 @@ export default function Home() {
               </a>
             ))}
             <a
-              className={`${styles.btn} ${styles.btnOutline} ${styles.navCta}`}
+              className={`${styles.btn} ${styles.btnPrimary} ${styles.navCta}`}
               href="https://wa.me/6281113057890"
               target="_blank"
               rel="noopener noreferrer"
@@ -237,387 +315,247 @@ export default function Home() {
       </header>
 
       <main>
-        <section className={styles.hero} id="home">
-          <div className={styles.heroBg}>
-            <Image
-              src="/hero.jpg"
-              alt="Siswa NEXPLORA dalam kegiatan belajar"
-              fill
-              priority
-              sizes="100vw"
-              className={styles.cover}
-            />
-          </div>
-          <div className={`${styles.container} ${styles.heroContent}`}>
-            <span className={styles.heroKicker}>
-              Experiential Learning Partner · Sejak 2015
-            </span>
-            <h1>
-              Learning goes
-              <br />
-              <span>beyond</span> the
-              <br />
-              classroom.
-            </h1>
-            <p>
-              Kami mengubah perjalanan menjadi pengalaman belajar nyata —
-              lintas budaya, sekolah, dan komunitas.
-            </p>
-            <div className={styles.heroActions}>
-              <a className={`${styles.btn} ${styles.btnPrimary}`} href="#program">
-                EXPLORE PROGRAMS ↗
-              </a>
-              <a
-                className={`${styles.btn} ${styles.btnOutline}`}
-                href="https://wa.me/6281113057890"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                KONSULTASI
-              </a>
-            </div>
-            <div className={styles.heroNote}>
-              <div>
-                <strong>2015</strong> Perjalanan edukatif
-              </div>
-              <div>
-                <strong>3</strong> Negara yang dijelajahi
-              </div>
-              <div>
-                <strong>Asia</strong> &amp; beyond
-              </div>
-            </div>
-          </div>
-          <span className={styles.heroCaption}>
-            Momen dari perjalanan belajar NEXPLORA
-          </span>
-        </section>
+        <HeroLiquid />
 
-        <section className={styles.section} id="about">
-          <div className={`${styles.container} ${styles.introGrid}`}>
-            <div className={`${styles.imageStack} ${styles.reveal}`}>
-              <div className={styles.imageMain}>
-                <Image
-                  src="/about-1.jpg"
-                  alt="Siswa belajar dan berdiskusi bersama"
-                  fill
-                  sizes="(max-width: 900px) 100vw, 45vw"
-                  className={styles.cover}
-                />
-              </div>
-              <div className={styles.imageSecondary}>
-                <Image
-                  src="/about-2.jpg"
-                  alt="Kolaborasi siswa NEXPLORA"
-                  fill
-                  sizes="(max-width: 900px) 45vw, 18vw"
-                  className={styles.cover}
-                />
-              </div>
-              <div className={styles.imageTag}>
-                Learning first.
-                <br />
-                Destination follows.
-              </div>
-            </div>
+        <AboutInteractive />
 
-            <div className={`${styles.introCopy} ${styles.reveal}`}>
-              <span className={styles.eyebrow}>About NEXPLORA</span>
-              <h2 className={styles.sectionTitle}>
-                We Are More Than a Travel Provider
-              </h2>
-              <p>
-                NEXPLORA adalah mitra pengalaman belajar bagi sekolah,
-                institusi pendidikan, siswa, dan keluarga yang ingin
-                menghadirkan pembelajaran lebih luas dari ruang kelas.
-              </p>
-              <p>
-                Sebagai unit business dari Fameera Travel, dengan pengalaman
-                menangani international education trip sejak 2015, kami
-                merancang program yang menghubungkan peserta didik dengan
-                sekolah, universitas, dunia industri, budaya, dan kehidupan
-                masyarakat secara langsung.
-              </p>
-              <p>
-                Kami membantu menghubungkan tujuan pembelajaran, pengalaman
-                nyata, dan hasil bermakna yang relevan dengan perkembangan
-                peserta.
-              </p>
-              <div className={styles.miniPoints}>
-                <div>Learning Goals</div>
-                <div>Real Experiences</div>
-                <div>Meaningful Outcomes</div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ProgramsInfiniteZoom />
 
-        <section className={`${styles.section} ${styles.darkSection}`} id="why">
-          <div className={`${styles.container} ${styles.whyGrid}`}>
-            <div className={`${styles.whyMedia} ${styles.reveal}`}>
-              <div className={styles.whyPhoto}>
-                <Image
-                  src="/nexploraimg.jpeg"
-                  alt="Kegiatan belajar NEXPLORA"
-                  fill
-                  sizes="(max-width: 900px) 100vw, 42vw"
-                  className={styles.cover}
-                />
-              </div>
-              <div className={styles.whyPhotoLabel}>
-                <span>Why NEXPLORA</span>
-                <strong>
-                  Learning first.
-                  <br />
-                  Destination follows.
-                </strong>
-              </div>
-            </div>
-            <div className={styles.whyCopy}>
-              <span className={styles.eyebrow}>Why NEXPLORA</span>
-              <h2 className={`${styles.sectionTitle} ${styles.reveal}`}>
-                Because every journey should have a purpose
-              </h2>
-              <p className={styles.lead}>
-                Purposeful learning. Real-world exposure. Active participation.
-                Programs designed around your school.
-              </p>
-              <div className={styles.whyList}>
-                {differences.map((item) => (
-                  <article key={item.num} className={styles.whyItem}>
-                    <span className={styles.whyNum}>{item.num}</span>
-                    <div>
-                      <h3>{item.title}</h3>
-                      <p>{item.desc}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${styles.pathways}`} id="explore">
+        {/* EXPLORE SECTION matching screenshot */}
+        <section className={`${styles.section} ${styles.exploreSection}`} id="explore">
           <div className={styles.container}>
-            <div className={styles.pathHead}>
+            <div className={`${styles.sectionBrandBar} ${styles.reveal}`}>
               <div>
-                <span className={styles.eyebrow}>What brings you to NEXPLORA?</span>
-                <h2 className={`${styles.sectionTitle} ${styles.reveal}`}>
-                  Three ways to open a world of possibilities
-                </h2>
+                <span className={styles.sectionOrangeDisplay}>EXPLORE</span>
+                <span className={styles.sectionSubCaption}>
+                  Experience Beyond the Classroom
+                </span>
               </div>
-              <p className={styles.lead}>
-                Kami mendampingi perjalanan belajar, persiapan masa depan, serta
-                kolaborasi pendidikan lintas budaya.
+              <Image
+                src="/nexplora-logo-transparent.png"
+                alt="NEXPLORA"
+                width={160}
+                height={54}
+                className={styles.inlineSectionLogo}
+              />
+            </div>
+
+            <div className={`${styles.exploreIntro} ${styles.reveal}`}>
+              <h2>Pengalaman Belajar Langsung di Dunia Nyata</h2>
+              <p>
+                Memberikan pengalaman belajar melalui perjalanan edukatif di
+                Indonesia maupun luar negeri dengan tujuan pembelajaran yang
+                terstruktur.
               </p>
             </div>
-            <div className={styles.pathGrid}>
-              {journeys.map((item) => (
-                <a
-                  key={item.num}
-                  className={`${styles.pathCard} ${styles.reveal}`}
-                  href="#contact"
-                  aria-label={`Diskusikan ${item.title}`}
+
+            <div className={styles.exploreRowsList}>
+              {exploreRows.map((row) => (
+                <article
+                  key={row.num}
+                  className={`${styles.exploreRowCard} ${styles.reveal}`}
                 >
-                  <div className={styles.pathImg}>
+                  <div className={styles.exploreRowMedia}>
                     <Image
-                      src={item.image}
-                      alt={item.alt}
+                      src={row.image}
+                      alt={row.alt}
                       fill
-                      sizes="(max-width: 900px) 100vw, 33vw"
+                      sizes="(max-width: 900px) 100vw, 280px"
                       className={styles.cover}
                     />
-                    <span className={styles.pathNum}>{item.num}</span>
                   </div>
-                  <div className={styles.pathBody}>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                    <span className={styles.pathArrow} aria-hidden="true">
-                      ↗
+                  <div className={styles.exploreRowBody}>
+                    <span className={styles.exploreRowSub}>
+                      {row.num} · {row.sub}
                     </span>
+                    <h3>{row.title}</h3>
+                    <p>{row.desc}</p>
                   </div>
-                </a>
-              ))}
-            </div>
-            <p className={styles.pathNote}>
-              <strong>Bukan sekadar itinerary.</strong> Setiap jalur dimulai dari
-              tujuan belajar yang jelas.
-            </p>
-          </div>
-        </section>
-
-        <section
-          className={`${styles.section} ${styles.prepareSection}`}
-          id="prepare"
-        >
-          <div className={styles.container}>
-            <div className={`${styles.sectionHead} ${styles.reveal}`}>
-              <span className={styles.eyebrow}>Prepare</span>
-              <h2 className={styles.sectionTitle}>Grow for the future.</h2>
-              <p className={styles.lead}>
-                Mendampingi siswa dan orang tua merencanakan jalur pendidikan ke
-                luar negeri serta membangun kesiapan menghadapi lingkungan
-                global.
-              </p>
-            </div>
-            <div className={styles.prepareShowcase}>
-              <div className={`${styles.prepareStage} ${styles.reveal}`}>
-                {prepareItems.map((item, index) => (
-                  <div
-                    key={item.title}
-                    className={`${styles.prepareSlide} ${
-                      activePrepare === index ? styles.prepareSlideActive : ""
-                    }`}
-                    aria-hidden={activePrepare !== index}
-                  >
-                    <Image
-                      src={item.image}
-                      alt={item.alt}
-                      fill
-                      sizes="(max-width: 900px) 100vw, 55vw"
-                      className={styles.cover}
-                    />
-                    <span className={styles.prepareSlideTag}>
-                      {item.num} / {item.title}
-                    </span>
-                  </div>
-                ))}
-                <div className={styles.prepareStageBar}>
-                  {prepareItems.map((item, index) => (
-                    <button
-                      key={item.num}
-                      type="button"
-                      className={`${styles.prepareDot} ${
-                        activePrepare === index ? styles.prepareDotActive : ""
-                      }`}
-                      onClick={() => setActivePrepare(index)}
-                      aria-label={`Lihat ${item.title}`}
-                      aria-pressed={activePrepare === index}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className={`${styles.prepareList} ${styles.reveal}`}>
-                {prepareItems.map((item, index) => (
-                  <button
-                    key={item.title}
-                    type="button"
-                    className={`${styles.prepareItem} ${
-                      activePrepare === index ? styles.prepareItemActive : ""
-                    }`}
-                    onClick={() => setActivePrepare(index)}
-                    onMouseEnter={() => setActivePrepare(index)}
-                    onFocus={() => setActivePrepare(index)}
-                    aria-pressed={activePrepare === index}
-                  >
-                    <span className={styles.prepareNum}>{item.num}</span>
-                    <span className={styles.prepareItemBody}>
-                      <span className={styles.prepareItemTitle}>
-                        {item.title}
-                      </span>
-                      <span className={styles.prepareItemDesc}>
-                        {item.desc}
-                      </span>
-                    </span>
-                    <span className={styles.prepareArrow} aria-hidden="true">
-                      ↗
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.section} id="program">
-          <div className={styles.container}>
-            <span className={styles.eyebrow}>Our Programs</span>
-            <h2 className={`${styles.sectionTitle} ${styles.reveal}`}>
-              Kami Merancang Perjalanan Belajar yang Bermakna
-            </h2>
-            <p className={styles.lead}>
-              Menghubungkan siswa dengan dunia pendidikan, industri, budaya,
-              dan kehidupan nyata.
-            </p>
-            <div className={styles.programList}>
-              {programs.map((item) => (
-                <article key={item.num} className={styles.program}>
-                  <span className={styles.programNo}>{item.num}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <span className={styles.programSub}>{item.sub}</span>
-                  </div>
-                  <p>{item.desc}</p>
-                  {item.image && item.alt ? (
-                    <div className={styles.programThumb}>
-                      <Image
-                        src={item.image}
-                        alt={item.alt}
-                        fill
-                        sizes="110px"
-                        className={styles.cover}
-                      />
-                    </div>
-                  ) : null}
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className={styles.section} id="value">
+        <PrepareExplodedView />
+
+        {/* CONNECT SECTION (3 + 2 centered grid) matching screenshot */}
+        <section className={`${styles.section} ${styles.connectSection}`} id="connect">
           <div className={styles.container}>
-            <span className={styles.eyebrow}>The Value</span>
-            <h2 className={`${styles.sectionTitle} ${styles.reveal}`}>
-              Manfaat Nyata bagi Siswa, Sekolah, dan Orang Tua
-            </h2>
-            <p className={styles.lead}>
+            <div className={`${styles.sectionBrandBar} ${styles.reveal}`}>
+              <div>
+                <span className={styles.sectionOrangeDisplay}>CONNECT</span>
+                <span className={styles.sectionSubCaption}>
+                  Build Connections Across Cultures
+                </span>
+              </div>
+              <Image
+                src="/nexplora-logo-transparent.png"
+                alt="NEXPLORA"
+                width={160}
+                height={54}
+                className={styles.inlineSectionLogo}
+              />
+            </div>
+
+            <div className={`${styles.exploreIntro} ${styles.reveal}`}>
+              <h2>Membangun Jembatan Kolaborasi Pendidikan Lintas Budaya</h2>
+              <p>
+                Membuka peluang kemitraan antara sekolah, universitas, dan
+                komunitas untuk memperkaya perspektif siswa serta institusi.
+              </p>
+            </div>
+
+            <div className={styles.connectCardsTop}>
+              {connectCards.slice(0, 3).map((card) => (
+                <article
+                  key={card.title}
+                  className={`${styles.connectCard} ${styles.reveal}`}
+                >
+                  <div className={styles.connectCardImg}>
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 320px"
+                      className={styles.cover}
+                    />
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className={styles.connectCardsBottom}>
+              {connectCards.slice(3).map((card) => (
+                <article
+                  key={card.title}
+                  className={`${styles.connectCard} ${styles.reveal}`}
+                >
+                  <div className={styles.connectCardImg}>
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 320px"
+                      className={styles.cover}
+                    />
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* OUR GLOBAL NETWORK SECTION matching screenshot */}
+        <section
+          className={`${styles.section} ${styles.networkSection}`}
+          id="network"
+        >
+          <div className={styles.container}>
+            <div className={`${styles.networkHead} ${styles.reveal}`}>
+              <span className={styles.networkOrangeDisplay}>
+                OUR GLOBAL NETWORK
+              </span>
+              <h2>Destinasi &amp; Ekosistem Pembelajaran Lintas Negara</h2>
+              <p>
+                Menghubungkan peserta didik dengan sekolah, universitas, pusat
+                inovasi, dan komunitas budaya di Asia serta kawasan sekitarnya.
+              </p>
+            </div>
+
+            <div className={`${styles.networkTableWrap} ${styles.reveal}`}>
+              <table className={styles.networkTable}>
+                <thead>
+                  <tr>
+                    <th>Destinasi</th>
+                    <th>Fokus Pengalaman Belajar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {networkCountries.map((item) => (
+                    <tr key={item.code}>
+                      <td>
+                        <div className={styles.networkCountryCell}>
+                          <CountryFlag code={item.code} />
+                          <span>{item.country}</span>
+                        </div>
+                      </td>
+                      <td>{item.focus}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* OUR VALUE SECTION matching screenshot */}
+        <section className={`${styles.section} ${styles.valueSection}`} id="value">
+          <div className={styles.container}>
+            <div className={`${styles.sectionBrandBar} ${styles.reveal}`}>
+              <div>
+                <span className={styles.sectionOrangeDisplay}>OUR VALUE</span>
+                <span className={styles.sectionSubCaption}>
+                  Manfaat Nyata bagi Siswa, Sekolah, dan Orang Tua
+                </span>
+              </div>
+              <Image
+                src="/nexplora-logo-transparent.png"
+                alt="NEXPLORA"
+                width={160}
+                height={54}
+                className={styles.inlineSectionLogo}
+              />
+            </div>
+
+            <p className={`${styles.valueLeadCopy} ${styles.reveal}`}>
               Belajar, berkembang, dan lebih siap menghadapi masa depan melalui
-              pengalaman yang bermakna.
+              pengalaman perjalanan edukatif yang bermakna.
             </p>
-            <div className={styles.valueGrid}>
-              {values.map((item) => (
-                <article key={item.title} className={styles.valueCard}>
-                  <div className={styles.valueIcon}>{item.icon}</div>
-                  <h3>{item.title}</h3>
+
+            <div className={styles.valueRows}>
+              {values.map((group) => (
+                <article
+                  key={group.title}
+                  className={`${styles.valueRowItem} ${styles.reveal}`}
+                >
+                  <h3>{group.title}</h3>
                   <ul>
-                    {item.items.map((value) => (
-                      <li key={value}>{value}</li>
+                    {group.items.map((point) => (
+                      <li key={point}>{point}</li>
                     ))}
                   </ul>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
 
-        <section className={`${styles.section} ${styles.connect}`} id="contact">
-          <div className={styles.container}>
-            <div className={`${styles.sectionHead} ${styles.reveal}`}>
-              <div className={styles.eyebrow}>
-                Let&apos;s create the next learning journey
+            <div className={`${styles.valueCtaBar} ${styles.reveal}`} id="contact">
+              <div>
+                <strong>Siap merancang perjalanan belajar berikutnya?</strong>
+                <span>
+                  Ceritakan kebutuhan sekolah atau keluarga Anda bersama tim kami.
+                </span>
               </div>
-              <h2>Start a meaningful journey with NEXPLORA.</h2>
-              <p>
-                Ceritakan kebutuhan sekolah atau keluarga Anda. Tim kami siap
-                membantu merancang pengalaman belajar yang tepat.
-              </p>
-            </div>
-            <div className={styles.contactLine}>
-              <a
-                className={`${styles.btn} ${styles.btnPrimary}`}
-                href="https://wa.me/6281113057890"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp +62 811 1305 7890 ↗
-              </a>
-              <a
-                className={`${styles.btn} ${styles.btnOutline}`}
-                href="mailto:info@nexplora.co.id"
-              >
-                Email NEXPLORA
-              </a>
+              <div className={styles.contactLine}>
+                <a
+                  className={`${styles.btn} ${styles.btnPrimary}`}
+                  href="https://wa.me/6281113057890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp +62 811 1305 7890 ↗
+                </a>
+                <a
+                  className={`${styles.btn} ${styles.btnDarkOutline}`}
+                  href="mailto:info@nexplora.co.id"
+                >
+                  Email NEXPLORA
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -645,11 +583,12 @@ export default function Home() {
               <h4>Explore</h4>
               <div className={styles.footerLinks}>
                 <a href="#about">About</a>
-                <a href="#explore">Explore</a>
-                <a href="#explore">Prepare</a>
-                <a href="#contact">Connect</a>
                 <a href="#program">Program</a>
-                <a href="#value">Value</a>
+                <a href="#explore">Explore</a>
+                <a href="#prepare">Prepare</a>
+                <a href="#connect">Connect</a>
+                <a href="#network">Global Network</a>
+                <a href="#value">Our Value</a>
               </div>
             </div>
             <div>
@@ -666,6 +605,9 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <div className={styles.footerCyanLine} aria-hidden="true" />
+
           <div className={styles.copyright}>
             <span>© NEXPLORA • Experiential Learning Partner</span>
             <span>Learning first. Destination follows.</span>
