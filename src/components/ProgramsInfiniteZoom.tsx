@@ -9,6 +9,9 @@ type ProgramPillar = {
   title: string;
   subtitle: string;
   desc: string;
+  descEn: string;
+  focus: string;
+  focusEn: string;
   highlights: string[];
   image: string;
   alt: string;
@@ -20,42 +23,56 @@ const PROGRAM_PILLARS: ProgramPillar[] = [
     id: "explore",
     title: "EXPLORE",
     subtitle: "Experience Beyond the Classroom",
-    desc: "Memberikan pengalaman belajar melalui perjalanan edukatif di Indonesia maupun luar negeri yang terstruktur dan bermakna.",
+    desc: "Perjalanan edukasi yang menghubungkan pembelajaran dengan budaya, institusi pendidikan, industri, dan pengalaman dunia nyata.",
+    descEn:
+      "Educational journeys connecting learning with cultures, educational institutions, industries, and real-world experiences.",
+    focus: "Eksplorasi, paparan, dan pembelajaran melalui pengalaman.",
+    focusEn: "Exploration, exposure, and experiential learning.",
     highlights: [
       "Learning Immersion",
       "Thematic Learning Journey",
       "Academic Event Support",
     ],
-    image: "/program-explore.jpg",
-    alt: "Siswa mengeksplorasi pembelajaran — Explore",
+    image: "/program-explore-card.jpg",
+    alt: "Perahu di atas danau dikelilingi hutan — perjalanan edukatif EXPLORE",
     href: "#explore",
   },
   {
     id: "prepare",
     title: "PREPARE",
     subtitle: "Grow for the Future",
-    desc: "Mendampingi siswa dan orang tua merencanakan jalur pendidikan lanjutan serta kesiapan menghadapi lingkungan global.",
+    desc: "Mendukung peserta dan keluarga dalam mengeksplorasi peluang serta mempersiapkan jalur pendidikan internasional.",
+    descEn:
+      "Supporting learners and families in exploring opportunities and preparing for international education pathways.",
+    focus:
+      "Eksplorasi jalur pendidikan, pengambilan keputusan, dan kesiapan masa depan.",
+    focusEn:
+      "Education pathway exploration, informed decision-making, and future readiness.",
     highlights: [
       "Future Education Pathway",
       "Global Readiness",
       "Study Abroad Preparation",
     ],
-    image: "/program-prepare-bali.jpg",
-    alt: "Perencanaan jalur pendidikan — Prepare",
+    image: "/program-prepare-card.jpg",
+    alt: "Meja kerja dengan grafik dan kopi — perencanaan pendidikan PREPARE",
     href: "#prepare",
   },
   {
     id: "connect",
     title: "CONNECT",
     subtitle: "Build Connections Across Cultures",
-    desc: "Membuka peluang kemitraan dan kolaborasi antara sekolah, universitas, komunitas, dan institusi pendidikan lintas negara.",
+    desc: "Membuka peluang pertukaran, kemitraan, dan kolaborasi antara sekolah, siswa, pendidik, dan institusi lintas negara.",
+    descEn:
+      "Creating opportunities for exchange, partnerships, and collaboration among schools, students, educators, and institutions across borders.",
+    focus: "Kolaborasi, pertukaran, dan hubungan antarinstitusi.",
+    focusEn: "Collaboration, exchange, and institutional relationships.",
     highlights: [
       "School & Campus Visits",
       "Cultural Exchange",
       "Global Collaboration",
     ],
-    image: "/program-connect.jpg",
-    alt: "Kolaborasi lintas budaya — Connect",
+    image: "/program-connect-card.jpg",
+    alt: "Dua tangan menyusun potongan puzzle — kolaborasi CONNECT",
     href: "#connect",
   },
 ];
@@ -82,12 +99,20 @@ export default function ProgramsInfiniteZoom() {
           </div>
 
           <h2 className={styles.programsSubHeadline}>
-            Kami Merancang Perjalanan Belajar yang Bermakna
+            Tiga Jalur Program. Satu Tujuan Pembelajaran.
+            <span className={styles.sectionHeadlineEn}>
+              Three Pathways. One Learning Purpose.
+            </span>
           </h2>
           <p className={styles.programsLeadCopy}>
-            Menghubungkan siswa dengan dunia pendidikan, industri, budaya, dan
-            kehidupan nyata. Arahkan kursor atau klik kartu untuk memperbesar
-            kedalaman gambar dan tipografi.
+            Nexplora menghadirkan tiga pilar program yang saling melengkapi
+            untuk mengeksplorasi, kesiapan masa depan, dan kolaborasi lintas
+            budaya.
+            <span className={styles.sectionLeadEn}>
+              Nexplora offers three complementary program pillars designed to
+              support exploration, future readiness, and cross-cultural
+              collaboration.
+            </span>
           </p>
         </div>
 
@@ -107,10 +132,6 @@ export default function ProgramsInfiniteZoom() {
                 onFocus={() => setFocusedIdx(idx)}
                 onBlur={() => setFocusedIdx(null)}
               >
-                <span className={styles.programPosterNumber} aria-hidden="true">
-                  0{idx + 1}
-                </span>
-
                 <div className={styles.programCardMedia}>
                   <Image
                     src={card.image}
@@ -138,7 +159,21 @@ export default function ProgramsInfiniteZoom() {
                   <span className={styles.zoomCardSubtitle}>
                     {card.subtitle}
                   </span>
-                  <p className={styles.zoomCardDesc}>{card.desc}</p>
+                  <p className={styles.zoomCardDesc}>
+                    {card.desc}
+                    <span className={styles.sectionLeadEn}>{card.descEn}</span>
+                  </p>
+
+                  <span className={styles.programCardFocusLabel}>
+                    Fokus <span aria-hidden="true">|</span> <em>Focus</em>:
+                  </span>
+                  <p className={styles.programCardFocus}>
+                    {card.focus}
+                    <span className={styles.programCardFocusEn}>
+                      {card.focusEn}
+                    </span>
+                  </p>
+
                   <ul className={styles.programCardList}>
                     {card.highlights.map((hl) => (
                       <li key={hl}>{hl}</li>
@@ -154,8 +189,12 @@ export default function ProgramsInfiniteZoom() {
         </div>
 
         <p className={styles.programsFooterNote}>
-          <strong>Bukan sekadar itinerary.</strong> Setiap program dimulai dari
-          tujuan belajar yang jelas dan terukur.
+          Satu pendekatan pembelajaran yang terintegrasi, dirancang sesuai
+          aspirasi pendidikan Anda.
+          <span className={styles.sectionLeadEn}>
+            One connected approach to learning-designed around your educational
+            aspirations.
+          </span>
         </p>
       </div>
     </section>

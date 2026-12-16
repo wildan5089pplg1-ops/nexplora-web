@@ -47,34 +47,44 @@ const exploreRows = [
 
 const connectCards = [
   {
-    title: "School & Educator Consultation",
-    desc: "Pendampingan perancangan program edukatif bersama pimpinan sekolah, guru, dan keluarga sesuai target belajar.",
-    image: "/program-prepare.jpg",
-    alt: "Konsultasi program sekolah dan pendidik",
+    title: "Student Exchange",
+    desc: "Siswa belajar, berinteraksi, dan mengenal budaya serta sistem pendidikan di sekolah mitra luar negeri.",
+    descEn:
+      "Students learn, interact, and experience the culture and education system of partner schools abroad.",
+    image: "/connect-student-exchange.jpg",
+    alt: "Dua siswa berdiskusi sambil membawa buku di lingkungan kampus",
   },
   {
-    title: "Cultural & Heritage Exchange",
-    desc: "Interaksi langsung dengan komunitas lokal, tradisi budaya, dan lingkungan sosial lintas negara.",
-    image: "/about-1.jpg",
-    alt: "Pertukaran budaya dan heritage NEXPLORA",
+    title: "Teacher Development",
+    desc: "Pengembangan kompetensi guru melalui observasi, pelatihan, diskusi profesional, dan pertukaran praktik terbaik (best practices).",
+    descEn:
+      "Teacher competency development through observation, training, professional discussion, and the exchange of best practices.",
+    image: "/connect-teacher-development.jpg",
+    alt: "Guru memaparkan materi di depan kelas",
   },
   {
-    title: "Global Campus & City Immersion",
-    desc: "Eksposur ke lingkungan pendidikan internasional, kampus unggulan, serta pusat inovasi perkotaan.",
-    image: "/about-2.jpg",
-    alt: "Kunjungan global campus dan city immersion",
+    title: "Academic Visit",
+    desc: "Kunjungan ke universitas, sekolah, lembaga riset, atau institusi pendidikan sebagai sarana memperluas wawasan akademik, mengenal lingkungan belajar internasional, dan memperoleh inspirasi untuk studi lanjut.",
+    descEn:
+      "Visits to universities, schools, research institutions, or educational bodies to broaden academic insight, experience international learning environments, and gather inspiration for further study.",
+    image: "/connect-academic-visit.jpg",
+    alt: "Wisudawan berjalan di depan gedung universitas",
   },
   {
-    title: "Institutional Partnerships",
-    desc: "Membuka peluang kemitraan dan kolaborasi berkelanjutan antara institusi pendidikan lintas negara.",
-    image: "/program-card-4.jpg",
-    alt: "Kemitraan institusi lintas budaya",
+    title: "Sister School Partnership",
+    desc: "Program kemitraan jangka panjang antara sekolah di Indonesia dan sekolah luar negeri untuk membangun kolaborasi berkelanjutan dalam bidang akademik, budaya, dan pengembangan pendidikan.",
+    descEn:
+      "Long-term partnership programmes between schools in Indonesia and schools abroad to build sustainable collaboration in academics, culture, and educational development.",
+    image: "/connect-sister-school.jpg",
+    alt: "Dua tangan menyatukan potongan puzzle kayu sebagai simbol kemitraan",
   },
   {
-    title: "Collaborative Student Projects",
-    desc: "Mendorong siswa berdiskusi, melakukan observasi lapangan, dan menyusun proyek kolaboratif bersama.",
-    image: "/explore-support.jpg",
-    alt: "Proyek kolaboratif siswa",
+    title: "Collaborative Student Project",
+    desc: "Kolaborasi antara peserta didik dari dua negara dalam mengerjakan proyek atau pembelajaran bersama untuk mengembangkan kemampuan berpikir kritis, komunikasi, kolaborasi, dan pemahaman lintas budaya.",
+    descEn:
+      "Collaboration between learners from two countries on shared projects or learning activities to develop critical thinking, communication, collaboration, and cross-cultural understanding.",
+    image: "/connect-collaborative-project.jpg",
+    alt: "Siswa dari dua negara mengerjakan proyek bersama di meja",
   },
 ];
 
@@ -341,11 +351,21 @@ export default function Home() {
             </div>
 
             <div className={`${styles.exploreIntro} ${styles.reveal}`}>
-              <h2>Pengalaman Belajar Langsung di Dunia Nyata</h2>
+              <h2>
+                Mengubah Destinasi Menjadi Ruang Pembelajaran
+                <span className={styles.sectionHeadlineEn}>
+                  Turn Destinations into Learning Environments
+                </span>
+              </h2>
               <p>
-                Memberikan pengalaman belajar melalui perjalanan edukatif di
-                Indonesia maupun luar negeri dengan tujuan pembelajaran yang
-                terstruktur.
+                EXPLORE menghadirkan perjalanan edukasi yang menghubungkan
+                peserta dengan budaya, institusi pendidikan, industri, dan
+                komunitas melalui pengalaman nyata.
+                <span className={styles.sectionLeadEn}>
+                  EXPLORE connects learners with cultures, educational
+                  institutions, industries, and communities through purposeful,
+                  real-world experiences.
+                </span>
               </p>
             </div>
 
@@ -386,7 +406,7 @@ export default function Home() {
               <div>
                 <span className={styles.sectionOrangeDisplay}>CONNECT</span>
                 <span className={styles.sectionSubCaption}>
-                  Build Connections Across Cultures
+                  Building Connections Across Culture
                 </span>
               </div>
               <Image
@@ -399,10 +419,19 @@ export default function Home() {
             </div>
 
             <div className={`${styles.exploreIntro} ${styles.reveal}`}>
-              <h2>Membangun Jembatan Kolaborasi Pendidikan Lintas Budaya</h2>
+              <h2>
+                Belajar Bersama. Bertumbuh Bersama.
+                <span className={styles.sectionHeadlineEn}>
+                  Learn Together. Grow Together.
+                </span>
+              </h2>
               <p>
-                Membuka peluang kemitraan antara sekolah, universitas, dan
-                komunitas untuk memperkaya perspektif siswa serta institusi.
+                CONNECT membangun kolaborasi lintas budaya melalui kemitraan
+                sekolah, pertukaran pelajar, dan pengembangan pendidik.
+                <span className={styles.sectionLeadEn}>
+                  CONNECT builds cross-cultural collaboration through school
+                  partnerships, student exchanges, and educator development.
+                </span>
               </p>
             </div>
 
@@ -422,7 +451,10 @@ export default function Home() {
                     />
                   </div>
                   <h3>{card.title}</h3>
-                  <p>{card.desc}</p>
+                  <p>
+                    {card.desc}
+                    <span className={styles.sectionLeadEn}>{card.descEn}</span>
+                  </p>
                 </article>
               ))}
             </div>
@@ -443,7 +475,10 @@ export default function Home() {
                     />
                   </div>
                   <h3>{card.title}</h3>
-                  <p>{card.desc}</p>
+                  <p>
+                    {card.desc}
+                    <span className={styles.sectionLeadEn}>{card.descEn}</span>
+                  </p>
                 </article>
               ))}
             </div>
@@ -460,10 +495,26 @@ export default function Home() {
               <span className={styles.networkOrangeDisplay}>
                 OUR GLOBAL NETWORK
               </span>
-              <h2>Destinasi &amp; Ekosistem Pembelajaran Lintas Negara</h2>
+              <span
+                className={`${styles.sectionSubCaption} ${styles.sectionSubCaptionDark}`}
+              >
+                Build Connections Across Cultures
+              </span>
+              <h2>
+                Destinasi Global. Pengalaman Belajar Bermakna.
+                <span className={styles.sectionHeadlineEn}>
+                  Global Destinations. Meaningful Learning Experiences.
+                </span>
+              </h2>
               <p>
-                Menghubungkan peserta didik dengan sekolah, universitas, pusat
-                inovasi, dan komunitas budaya di Asia serta kawasan sekitarnya.
+                Nexplora menghubungkan peserta dengan budaya, lingkungan
+                pendidikan, dunia industri, dan perspektif nyata melalui
+                berbagai destinasi.
+                <span className={styles.sectionLeadEn}>
+                  Nexplora connects learners with diverse cultures, educational
+                  environments, industries, and real-world perspectives across
+                  destinations.
+                </span>
               </p>
             </div>
 
@@ -499,9 +550,6 @@ export default function Home() {
             <div className={`${styles.sectionBrandBar} ${styles.reveal}`}>
               <div>
                 <span className={styles.sectionOrangeDisplay}>OUR VALUE</span>
-                <span className={styles.sectionSubCaption}>
-                  Manfaat Nyata bagi Siswa, Sekolah, dan Orang Tua
-                </span>
               </div>
               <Image
                 src="/nexplora-logo-transparent.png"
@@ -512,9 +560,20 @@ export default function Home() {
               />
             </div>
 
+            <h2 className={`${styles.valueHeadline} ${styles.reveal}`}>
+              Manfaat Nyata bagi Siswa, Sekolah, dan Orang Tua
+              <span className={styles.sectionHeadlineEn}>
+                Meaningful Benefits for Students, Schools &amp; Parents
+              </span>
+            </h2>
+
             <p className={`${styles.valueLeadCopy} ${styles.reveal}`}>
               Belajar, berkembang, dan lebih siap menghadapi masa depan melalui
               pengalaman perjalanan edukatif yang bermakna.
+              <span className={styles.sectionLeadEn}>
+                Learn, grow, and be better prepared for the future through
+                meaningful educational journeys.
+              </span>
             </p>
 
             <div className={styles.valueRows}>
@@ -592,7 +651,9 @@ export default function Home() {
               </div>
             </div>
             <div>
-              <h4>Get in touch</h4>
+              <h4 className={styles.footerContactHeading}>
+                Let&apos;s create the next learning journey
+              </h4>
               <div className={styles.footerLinks}>
                 <a href="tel:+6281113057890">+62 811 1305 7890</a>
                 <a href="mailto:info@nexplora.co.id">info@nexplora.co.id</a>

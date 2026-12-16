@@ -78,7 +78,8 @@
 .lead {
   color: var(--muted);
   font-size: 1rem;
-  max-width: 700px;
+  line-height: 1.7;
+  max-width: 74ch;
 }
 
 .btn {
@@ -211,19 +212,49 @@
 .sectionOrangeDisplay {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(2.4rem, 4.6vw, 3.4rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--orange);
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .sectionSubCaption {
   display: block;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--blue);
-  margin-top: 4px;
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--navy2);
+  margin-top: 6px;
+}
+
+/* Tagline for sections that sit on a navy background */
+.sectionSubCaptionDark {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* English italic line paired with every section headline / lead */
+.sectionHeadlineEn {
+  display: block;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.sectionLeadEn {
+  display: block;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* OUR VALUE has no navy tagline in the design: the headline takes that slot */
+.valueHeadline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.35vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--orange);
+  margin: 0 0 10px;
 }
 
 .inlineSectionLogo {
@@ -805,15 +836,18 @@
 }
 
 .programsSubHeadline {
-  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
-  color: var(--orange);
-  margin: 0 0 12px;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--white);
+  margin: 0 0 8px;
 }
 
-.programsLeadCopy {
+.programsSection .programsLeadCopy {
   color: rgba(255, 255, 255, 0.78);
-  max-width: 720px;
-  font-size: 0.98rem;
+  max-width: 74ch;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .programCardsGrid {
@@ -924,6 +958,35 @@
   transform-style: preserve-3d;
 }
 
+.programCardIndex {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.programCardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.programZoomCard:hover .programCardCta,
+.programZoomCardActive .programCardCta {
+  gap: 12px;
+  color: #ffb46b;
+}
+
 .zoomCardTitle {
   font-size: 1.55rem;
   font-weight: 900;
@@ -989,6 +1052,34 @@
   }
 }
 
+/* "Fokus | Focus:" block inside the program cards */
+.programCardFocusLabel {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--orange);
+}
+
+.programCardFocusLabel em {
+  font-style: italic;
+  font-weight: 800;
+}
+
+.programZoomCard .programCardFocus {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.programCardFocusEn {
+  display: block;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.62);
+}
+
 .programCardList {
   margin: 0;
   padding: 14px 0 0;
@@ -1020,11 +1111,8 @@
   margin: 34px 0 0 !important;
   text-align: center;
   color: rgba(255, 255, 255, 0.78) !important;
-  font-size: 0.92rem;
-}
-
-.programsFooterNote strong {
-  color: var(--white);
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 /* EXPLORE SECTION (Warm Cream + 3 Horizontal Rows) */
@@ -1037,14 +1125,17 @@
 }
 
 .exploreIntro h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  font-size: clamp(1.4rem, 2.35vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
   color: var(--orange);
   margin: 0 0 8px;
 }
 
 .exploreIntro p {
-  max-width: 720px;
+  max-width: 74ch;
   margin: 0;
+  line-height: 1.7;
 }
 
 .exploreRowsList {
@@ -1119,7 +1210,9 @@
 }
 
 .prepareSubHeadline {
-  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  font-size: clamp(1.4rem, 2.35vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
   color: var(--orange);
   margin: 0 0 8px;
 }
@@ -1468,13 +1561,15 @@
 .connectCardImg {
   position: relative;
   height: 190px;
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
   margin-bottom: 16px;
 }
 
 .connectCard h3 {
   font-size: 1.12rem;
+  font-weight: 800;
+  font-style: italic;
   color: var(--navy);
   margin: 0 0 8px;
 }
@@ -1498,21 +1593,27 @@
 .networkOrangeDisplay {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  font-size: clamp(2.4rem, 4.6vw, 3.4rem);
   font-weight: 900;
   color: var(--orange);
-  letter-spacing: -0.03em;
-  margin-bottom: 10px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 6px;
 }
 
 .networkHead h2 {
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-  color: var(--white);
-  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 2.35vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--orange);
+  margin: 14px 0 8px;
 }
 
 .networkHead p {
   color: rgba(255, 255, 255, 0.76);
+  font-size: 1rem;
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -1579,8 +1680,9 @@
 }
 
 .valueLeadCopy {
-  max-width: 720px;
+  max-width: 74ch;
   font-size: 1rem;
+  line-height: 1.7;
   margin-bottom: 34px;
 }
 
@@ -1683,6 +1785,17 @@
   color: white;
   font-size: 1rem;
   margin-bottom: 16px;
+}
+
+.footer .footerContactHeading {
+  color: var(--cyan);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
 .footerLinks {

@@ -93,7 +93,7 @@ export default function PrepareExplodedView() {
           <div>
             <span className={styles.sectionOrangeDisplay}>PREPARE</span>
             <span className={styles.sectionSubCaption}>
-              Grow for the Future
+              Experience Beyond the Classroom
             </span>
           </div>
           <Image
@@ -108,11 +108,20 @@ export default function PrepareExplodedView() {
         <div className={`${styles.prepareHeaderRow} ${styles.reveal}`}>
           <div>
             <h2 className={styles.prepareSubHeadline}>
-              Mendampingi Siswa Merencanakan Masa Depan Global
+              Menentukan Pilihan Pendidikan dengan Lebih Terarah
+              <span className={styles.sectionHeadlineEn}>
+                Make Informed Education Choices
+              </span>
             </h2>
             <p className={styles.lead}>
-              Mendampingi siswa dan orang tua merencanakan jalur pendidikan ke
-              luar negeri serta membangun kesiapan menghadapi lingkungan global.
+              PREPARE membantu siswa dan keluarga mengeksplorasi peluang
+              pendidikan internasional serta mempersiapkan langkah berikutnya
+              dengan lebih percaya diri.
+              <span className={styles.sectionLeadEn}>
+                PREPARE helps students and families explore international
+                education opportunities and prepare for their next steps with
+                confidence.
+              </span>
             </p>
           </div>
 
