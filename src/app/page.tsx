@@ -145,27 +145,54 @@ const networkCountries: NetworkItem[] = [
 
 const values = [
   {
-    title: "Untuk Siswa",
+    title: "Learn, Grow & Prepare for the Future",
     items: [
-      "Memahami materi pelajaran melalui pengalaman nyata.",
-      "Mengembangkan kemandirian, komunikasi, dan kemampuan beradaptasi.",
-      "Mengenal budaya, lingkungan pendidikan, dan peluang studi global.",
+      {
+        id: "Memahami materi pelajaran melalui pengalaman nyata.",
+        en: "Understand academic subjects through real-world experiences.",
+      },
+      {
+        id: "Mengembangkan kemandirian, komunikasi, dan kemampuan beradaptasi.",
+        en: "Develop independence, communication, and adaptability.",
+      },
+      {
+        id: "Mengenal budaya, lingkungan pendidikan, dan peluang studi di tingkat global.",
+        en: "Discover global cultures, educational environments, and study opportunities.",
+      },
     ],
   },
   {
-    title: "Untuk Sekolah",
+    title: "Enhance Quality, Profile & Competitiveness",
     items: [
-      "Pengayaan pembelajaran yang mendukung tujuan pendidikan.",
-      "Penguatan profil sekolah melalui eksposur global dan kolaborasi internasional.",
-      "Dokumentasi kegiatan, hasil proyek, dan refleksi pembelajaran.",
+      {
+        id: "Pengayaan Pembelajaran: Pengalaman nyata yang mendukung tujuan pendidikan sekolah.",
+        en: "Enrich learning through real-world experiences aligned with educational goals.",
+      },
+      {
+        id: "Penguatan Profil Sekolah: Nilai tambah melalui program edukasi, eksposur global, dan kolaborasi internasional.",
+        en: "Strengthen the school's profile through educational programs, global exposure, and international collaboration.",
+      },
+      {
+        id: "Dokumentasi Praktik Pembelajaran: Dokumentasi kegiatan, hasil proyek, dan refleksi siswa sebagai bukti pendukung evaluasi mutu dan akreditasi sesuai relevansi.",
+        en: "Document activities, project outcomes, and student reflections to support quality evaluation and accreditation, where relevant.",
+      },
     ],
   },
   {
-    title: "Untuk Orang Tua",
+    title: "Meaningful Experiences for a Child's Future",
     items: [
-      "Memberi anak kesempatan mengenal dunia di luar lingkungan sehari-hari.",
-      "Mendukung kepercayaan diri, kemandirian, dan kedewasaan.",
-      "Membantu anak mengenali minat serta pilihan pendidikan masa depan.",
+      {
+        id: "Memberi anak kesempatan mengenal dunia di luar lingkungan sehari-hari.",
+        en: "Give children opportunities to explore beyond their everyday surroundings.",
+      },
+      {
+        id: "Mendukung perkembangan kepercayaan diri, kemandirian, dan kedewasaan.",
+        en: "Support the development of confidence, independence, and maturity.",
+      },
+      {
+        id: "Membantu anak mengenali minat serta pilihan pendidikan dan masa depan.",
+        en: "Help children discover their interests and explore future education pathways.",
+      },
     ],
   },
 ];
@@ -257,6 +284,27 @@ function CountryFlag({ code }: { code: string }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openValues, setOpenValues] = useState<number[]>([0, 1, 2]);
+  const [photoOpen, setPhotoOpen] = useState(false);
+
+  const toggleValue = (index: number) =>
+    setOpenValues((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
+
+  useEffect(() => {
+    if (!photoOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPhotoOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [photoOpen]);
 
   useEffect(() => {
     const targets = document.querySelectorAll(`.${styles.reveal}`);
@@ -589,28 +637,105 @@ export default function Home() {
             </h2>
 
             <p className={`${styles.valueLeadCopy} ${styles.reveal}`}>
-              Belajar, berkembang, dan lebih siap menghadapi masa depan melalui
-              pengalaman perjalanan edukatif yang bermakna.
+              Nexplora menghubungkan peserta dengan budaya, lingkungan pendidikan,
+              dunia industri, dan perspektif nyata melalui berbagai destinasi.
               <span className={styles.sectionLeadEn}>
-                Learn, grow, and be better prepared for the future through
-                meaningful educational journeys.
+                Nexplora connects learners with diverse cultures, educational
+                environments, industries, and real-world perspectives across
+                destinations.
               </span>
             </p>
 
-            <div className={styles.valueRows}>
-              {values.map((group) => (
-                <article
-                  key={group.title}
-                  className={`${styles.valueRowItem} ${styles.reveal}`}
-                >
-                  <h3>{group.title}</h3>
-                  <ul>
-                    {group.items.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+            <div className={styles.valueSplit}>
+              <button
+                type="button"
+                className={`${styles.valuePhoto} ${styles.reveal}`}
+                onClick={() => setPhotoOpen(true)}
+                aria-label="Perbesar foto OUR VALUE"
+              >
+                <Image
+                  src="/our-value.png"
+                  alt="Tangan memindahkan bidak raja catur di atas tangga balok kayu sebagai simbol langkah menuju masa depan"
+                  fill
+                  className={styles.valuePhotoImg}
+                  sizes="(max-width: 960px) 360px, 30vw"
+                />
+                <span className={styles.valuePhotoZoomHint} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <path
+                      d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className={styles.valuePhotoOverlay}>
+                  <span className={styles.valuePhotoTag}>Langkah demi langkah</span>
+                  <span className={styles.valuePhotoCaption}>
+                    Setiap langkah kecil adalah pembelajaran bermakna menuju masa
+                    depan yang lebih siap.
+                    <span className={styles.valuePhotoCaptionEn}>
+                      Every small step is a meaningful learning experience toward a
+                      brighter future.
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              <div className={styles.valueContent}>
+                <div className={styles.valueRows}>
+                  {values.map((group, index) => {
+                    const isOpen = openValues.includes(index);
+                    return (
+                      <article
+                        key={group.title}
+                        className={`${styles.valueAccordion} ${
+                          isOpen ? styles.valueAccordionOpen : ""
+                        } ${styles.reveal}`}
+                      >
+                        <button
+                          type="button"
+                          className={styles.valueAccordionHead}
+                          onClick={() => toggleValue(index)}
+                          aria-expanded={isOpen}
+                          aria-controls={`value-panel-${index}`}
+                        >
+                          <span className={styles.valueAccordionIndex}>
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <h3>{group.title}</h3>
+                          <span
+                            className={styles.valueAccordionIcon}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        <div
+                          id={`value-panel-${index}`}
+                          className={styles.valueAccordionPanel}
+                          role="region"
+                        >
+                          <div className={styles.valueAccordionInner}>
+                            <ul>
+                              {group.items.map((item) => (
+                                <li key={item.id}>
+                                  <span className={styles.valueItemId}>
+                                    {item.id}
+                                  </span>
+                                  <span className={styles.valueItemEn}>
+                                    {item.en}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             <div className={`${styles.valueCtaBar} ${styles.reveal}`} id="contact">
@@ -627,7 +752,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  WhatsApp +62 811 1305 7890 â†—
+                  WhatsApp +62 811 1305 7890
                 </a>
                 <a
                   className={`${styles.btn} ${styles.btnDarkOutline}`}
@@ -704,8 +829,39 @@ export default function Home() {
         rel="noopener noreferrer"
         aria-label="Chat WhatsApp"
       >
-        âœ†
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0 0 12.02 24C18.64 24 24 18.62 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.02 21.8c-1.86 0-3.68-.5-5.27-1.45l-.38-.23-3.64.95.97-3.55-.25-.37A9.77 9.77 0 0 1 2.22 12c0-5.4 4.4-9.8 9.8-9.8 2.62 0 5.08 1.02 6.93 2.87A9.73 9.73 0 0 1 21.82 12c0 5.4-4.4 9.8-9.8 9.8zm5.37-7.34c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.07 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.35z"/></svg>
       </a>
+
+      {photoOpen && (
+        <div
+          className={styles.photoLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Foto OUR VALUE"
+          onClick={() => setPhotoOpen(false)}
+        >
+          <button
+            type="button"
+            className={styles.photoLightboxClose}
+            onClick={() => setPhotoOpen(false)}
+            aria-label="Tutup foto"
+          >
+            ×
+          </button>
+          <div
+            className={styles.photoLightboxFrame}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Image
+              src="/our-value.png"
+              alt="Tangan memindahkan bidak raja catur di atas tangga balok kayu"
+              fill
+              className={styles.photoLightboxImg}
+              sizes="90vw"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

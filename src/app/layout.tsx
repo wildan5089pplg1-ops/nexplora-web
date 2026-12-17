@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -15,9 +15,15 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NEXPLORA — Experiential Learning Partner",
+  title: "NEXPLORA - Experiential Learning Partner",
   description:
     "NEXPLORA menghadirkan pengalaman belajar bermakna melalui perjalanan edukatif, pertukaran budaya, dan kolaborasi pendidikan internasional.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
